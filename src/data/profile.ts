@@ -5,6 +5,8 @@ export const profile = {
     wordmark: 'sangjin.lee',
     role: '백엔드 개발자',
     career: '(주)포베리 · 2025.04 ~ 현재',
+    // 첫 화면 About 첫 문장 — 맡은 도메인. 공유 이미지(og)에는 넣지 않는다 (tagline 만 3줄 안에)
+    intro: '기업 간 구매·조달 플랫폼에서 주문, 결제, 클레임 등의 도메인을 담당했습니다.',
     tagline:
         '반복되는 DB 왕복을 줄여 응답 지연을 낮추고 동시 요청의 데이터 정합성을 보장하는 측정 가능한 시스템 개선에 집중합니다.',
     email: 'anthony06171002@gmail.com',
