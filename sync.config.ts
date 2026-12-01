@@ -29,7 +29,7 @@ export const features: FeatureEntry[] = [
     { project: 'b2b', slug: 'order-payment', order: 5, evidence: ['measured', 'tested'], publish: true },
     { project: 'b2b', slug: 'cart', order: 6, evidence: ['measured', 'tested'], publish: true },
     { project: 'b2b', slug: 'company-join-request', order: 7, evidence: ['tested'], publish: true },
-    // 사내 받아쓰기·요약 서비스
+    // 사내 STT·요약 서비스
     { project: 'stt', slug: 'realtime-stt', order: 1, evidence: ['tested', 'measured'], publish: true },
     { project: 'stt', slug: 'speaker-labels', order: 2, evidence: ['measured', 'tested'], publish: true },
     { project: 'stt', slug: 'room-summary', order: 3, evidence: ['tested'], publish: true },

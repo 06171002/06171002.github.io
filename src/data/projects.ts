@@ -10,10 +10,10 @@ export const projects = {
         stack: ['Java', 'Spring Boot', 'JPA', 'MyBatis', 'MySQL'],
     },
     stt: {
-        name: '사내 받아쓰기·요약 서비스',
-        short: '받아쓰기·요약',
+        name: '사내 STT·요약 서비스',
+        short: 'STT·요약',
         summary:
-            '사내 여러 서비스가 함께 쓰는 요약 서비스에 실시간 · 파일 받아쓰기와 마이크 하나의 화자 구분을 더하고, 화상 상담 앱이 참가자마다 자막을 받고 상담이 끝나면 대화 전체를 요약해 기록하도록 연결했다.',
+            '사내 여러 서비스가 함께 쓰는 요약 서비스에 실시간 · 파일 STT와 마이크 하나의 화자 구분을 더하고, 화상 상담 앱이 참가자마다 자막을 받고 상담이 끝나면 대화 전체를 요약해 기록하도록 연결했다.',
         role: '백엔드',
         stack: ['Python', 'FastAPI', 'faster-whisper', 'ONNX Runtime', 'Java', 'Spring Boot'],
     },
