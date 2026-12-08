@@ -193,7 +193,7 @@ leadFigure: {"light":"/content-assets/llm/budget/diagram-3.light.svg","dark":"/c
 
 <aside class="callout tone-blue" data-icon="📊">
 
-<strong>예약은 공급자가 실제로 쓴 양을 덮고, 기록은 공급자가 알려 준 사용량과 맞는다.</strong> 앞의 것은 실측값을 넣은 단위 테스트로, 뒤의 것은 실제 공급자 비용 대조로 확인했다.\
+<strong>예약은 공급자가 실제로 쓴 양을 덮는다.</strong> 실측값을 넣은 단위 테스트로 고정했다. 실제 공급자 비용 대조에서는 GPT 계열 요청 4개의 기록이 따로 계산한 값과 같았고, 검색 요금이 많게 잡힌 것을 찾아 세는 규칙을 고쳤다.\
 <strong>동시에 온 요청은 서로의 예약까지 세고 들어오고, 규칙별 사용액은 늘 사용 기록의 합과 같다.</strong> 둘 다 로컬 DB 와 가짜 공급자로 통합 테스트를 돌려 고정했고, 자정 · 월말 · 연말은 시계를 바꿔 넣어 시험했다.
 
 </aside>

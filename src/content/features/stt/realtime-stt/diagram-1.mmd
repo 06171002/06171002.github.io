@@ -3,8 +3,8 @@ flowchart TB
         direction LR
         pcm["소리 조각<br/>머리 없는 PCM · 크기 자유"] --> rs["16kHz 로 맞춤<br/>다른 샘플레이트면"] --> vad["32ms 프레임마다<br/>음성 확률"] --> seg["말이 멈춘 곳에서<br/>문장으로 자름"]
     end
-    subgraph tx["받아쓰기 · 보내기"]
+    subgraph tx["STT · 보내기"]
         direction LR
-        q["연결마다 대기열<br/>끝난 순서대로"] --> w["받아쓰기<br/>서버 전체에서 한 번에 하나"] --> out["문장 · 시각 · 늦은 정도"]
+        q["연결마다 대기열<br/>끝난 순서대로"] --> w["STT<br/>서버 전체에서 한 번에 하나"] --> out["문장 · 시각 · 늦은 정도"]
     end
     rx --> tx

@@ -46,11 +46,11 @@ leadFigure: {"light":"/content-assets/b2b/direct-trade/diagram-1.light.svg","dar
 
 ---
 
-## 운영사는 없다 — 격리는 필터가 아니라 부재로
+## 운영사는 없다 — 전용 API 는 두지 않고, 기존 진입점에서 걸러 낸다
 
 운영사는 당사자가 아니므로 <strong>직거래 전용 관리자 API 를 하나도 만들지 않았다.</strong> 대신 기존 관리자 진입점마다 배제 필터를 실었다. 진입점은 수십 곳이고 계속 늘어나서, 하나만 새도 운영사가 당사자 아닌 거래를 보게 된다.
 
-<figure class="diagram"><img src="/content-assets/b2b/direct-trade/diagram-3.light.svg" alt="운영사는 없다 — 격리는 필터가 아니라 부재로 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/b2b/direct-trade/diagram-3.dark.svg" alt="운영사는 없다 — 격리는 필터가 아니라 부재로 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
+<figure class="diagram"><img src="/content-assets/b2b/direct-trade/diagram-3.light.svg" alt="운영사는 없다 — 전용 API 는 두지 않고, 기존 진입점에서 걸러 낸다 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/b2b/direct-trade/diagram-3.dark.svg" alt="운영사는 없다 — 전용 API 는 두지 않고, 기존 진입점에서 걸러 낸다 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
 상세 화면은 직거래 라인이 섞이면 403 이 아니라 **404** 를 돌려준다. 거부가 아니라 존재 자체를 누설하지 않기 위해서다.
 
@@ -78,9 +78,9 @@ leadFigure: {"light":"/content-assets/b2b/direct-trade/diagram-1.light.svg","dar
 
 ---
 
-## 결과 — 31개 파일 · 200개 테스트
+## 결과 — 설계 결정을 테스트로 고정했다
 
-직거래는 판정 하나가 틀리면 돈의 귀속이 바뀌는 도메인이라, 설계 결정마다 불변식을 세우고 테스트로 고정했다(단위 + 슬라이스).
+직거래는 판정 하나가 틀리면 돈의 귀속이 바뀌는 도메인이라, 설계 결정마다 불변식을 세우고 테스트로 고정했다(2026-08-30 기준 31개 파일 · 200개 테스트, 단위 + 슬라이스).
 
 <div class="table-wrap">
 

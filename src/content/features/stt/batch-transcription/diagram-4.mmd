@@ -1,6 +1,6 @@
 flowchart TD
-    up["파일 받아쓰기"] --> fw["faster-whisper 가<br/>PyAV 로 파일을 연다"]
+    up["파일 STT"] --> fw["faster-whisper 가<br/>PyAV 로 파일을 연다"]
     fw --> v{"설치된 PyAV 판"}
     v -->|"19"| x["여는 함수에서 인자 하나가 없어짐<br/>모든 파일이 '소리를 읽지 못함'"]
     v -->|"19 미만으로 고정"| ok["열림"]
-    live["실시간 받아쓰기"] --> pcm["PCM 을 바로 숫자 배열로<br/>파일을 열지 않아 영향 없음"]
+    live["실시간 STT"] --> pcm["PCM 을 바로 숫자 배열로<br/>파일을 열지 않아 영향 없음"]

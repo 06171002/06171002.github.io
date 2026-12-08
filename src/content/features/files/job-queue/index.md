@@ -74,7 +74,7 @@ leadFigure: {"light":"/content-assets/files/job-queue/diagram-2.light.svg","dark
 
 ## 서버가 여러 대일 때 — 주기 작업은 회차마다 한 대만
 
-정리 · 재검사 등록 · 작업 회수 같은 주기 작업이 서버마다 돌면 겹친다. 재검사 등록이 두 서버에서 겹치면 교착으로 그 회차가 멈출 수도 있다. 작업마다 **잠금 행 하나**를 두고, '잠금 기한 < 지금(DB 시각)'일 때만 바꾸는 **조건부 갱신**을 한다. 1행을 바꾼 서버만 그 회차를 실행한다.
+정리 · 재검사 등록 · 작업 회수 같은 주기 작업이 서버마다 돌면 겹친다. 재검사 등록이 두 서버에서 겹치면 교착으로 그 회차가 멈출 수도 있다 — 재현한 것이 아니라 설계 단계의 판단이다. 작업마다 **잠금 행 하나**를 두고, '잠금 기한 < 지금(DB 시각)'일 때만 바꾸는 **조건부 갱신**을 한다. 1행을 바꾼 서버만 그 회차를 실행한다.
 
 <figure class="diagram"><img src="/content-assets/files/job-queue/diagram-4.light.svg" alt="서버가 여러 대일 때 — 주기 작업은 회차마다 한 대만 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/files/job-queue/diagram-4.dark.svg" alt="서버가 여러 대일 때 — 주기 작업은 회차마다 한 대만 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 

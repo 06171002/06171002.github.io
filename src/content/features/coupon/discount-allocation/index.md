@@ -10,13 +10,13 @@ draft: false
 cover: null
 notionEditedAt: "2026-11-10"
 description: null
-glance: {"headline":"쿠폰 여러 장 · 배송비 쿠폰 · 포인트를 네 단계로 차례로 빼고 줄마다 나눠, 할인 합계가 줄 금액을 넘지 않게 했다","problem":["한 주문에 상품 · 주문 · 배송비 쿠폰과 포인트를 함께 쓸 때 쿠폰마다 원래 금액으로 계산해 더하면, 할인 합계가 줄 금액을 넘을 수 있다.","부분 반품 때 환불을 맞추려면 할인을 상품 줄마다 나눠 둬야 하는데, 나누면 끝전이 남는다."],"solution":["상품 쿠폰 → 주문 쿠폰 → 배송비 쿠폰 → 포인트 순서로, 단계마다 앞 단계 할인을 뺀 금액을 기준으로 계산한다.","할인을 기준 금액 비율로 나눠 내리고, 남는 금액은 가장 큰 줄에 더하되 그 줄의 금액을 넘으면 다음 줄로 넘긴다."],"result":["무작위 주문 5,000건에서 쿠폰마다 줄별 배분의 합이 할인액과 같고, 줄마다 쿠폰과 포인트의 합이 줄 금액을 넘지 않는다.","설계 예시(상품 79,000원 + 배송비 3,000원 → 결제 67,000원)를 테스트로 그대로 재현한다.","견주어 본 두 쇼핑몰의 쿠폰 15가지 모양도 테스트로 재현한다."]}
+glance: {"headline":"쿠폰 여러 장 · 배송비 쿠폰 · 포인트를 네 단계로 차례로 빼고 줄마다 나눠, 할인 합계가 줄 금액을 넘지 않게 했다","problem":["한 주문에 상품 · 주문 · 배송비 쿠폰과 포인트를 함께 쓸 때 쿠폰마다 원래 금액으로 계산해 더하면, 할인 합계가 줄 금액을 넘을 수 있다.","부분 반품 때 환불을 맞추려면 할인을 상품 줄마다 나눠 둬야 하는데, 나누면 끝전이 남는다."],"solution":["상품 쿠폰 → 주문 쿠폰 → 배송비 쿠폰 → 포인트 순서로, 단계마다 앞 단계 할인을 뺀 금액을 기준으로 계산한다.","할인을 기준 금액 비율로 나눠 내리고, 남는 금액은 가장 큰 줄에 더하되 그 줄의 금액을 넘으면 다음 줄로 넘긴다."],"result":["무작위 주문 5,000건에서 쿠폰마다 줄별 배분의 합이 할인액과 같고, 줄마다 쿠폰과 포인트의 합이 줄 금액을 넘지 않는다.","설계 예시(상품 79,000원 + 배송비 3,000원 → 결제 67,000원)를 테스트로 그대로 재현한다.","대조한 회사 쇼핑몰 두 곳의 쿠폰 15가지 모양도 테스트로 재현한다."]}
 leadFigure: {"light":"/content-assets/coupon/discount-allocation/diagram-1.light.svg","dark":"/content-assets/coupon/discount-allocation/diagram-1.dark.svg","alt":"네 단계 — 앞 단계를 뺀 금액에서 다이어그램"}
 ---
 
 ## 네 단계 — 앞 단계를 뺀 금액에서
 
-쇼핑몰은 장바구니 줄(주문에 담긴 상품 한 행) 금액과 회원 · 주문 · 상품 속성을 보내고, 엔진은 쓸 수 있는 쿠폰과 **줄별 할인**을 돌려준다. 한 주문에 상품 쿠폰 · 주문 쿠폰 · 배송비 쿠폰 · 포인트를 함께 쓸 수 있어 계산 순서를 네 단계로 정했다. 단계마다 **앞 단계 할인을 뺀 금액**이 다음 단계의 기준이라, 할인 합계가 줄 금액을 넘지 않는다.
+쇼핑몰은 장바구니 줄(주문에 담긴 상품 한 행) 금액과 회원 · 주문 · 상품 속성을 보내고, 엔진은 쓸 수 있는 쿠폰과 **줄별 할인**을 돌려준다. 한 주문에 상품 쿠폰 · 주문 쿠폰 · 배송비 쿠폰 · 포인트를 함께 쓸 수 있어 계산 순서를 네 단계로 정했다. 단계마다 **앞 단계 할인을 뺀 금액**이 다음 단계의 기준이라, 할인 합계가 줄 금액을 넘지 않는다. 쿠폰 범위는 회사 쇼핑몰 두 곳의 쿠폰 · 포인트 구현을 읽고 대조해 정했다.
 
 <figure class="diagram"><img src="/content-assets/coupon/discount-allocation/diagram-1.light.svg" alt="네 단계 — 앞 단계를 뺀 금액에서 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/coupon/discount-allocation/diagram-1.dark.svg" alt="네 단계 — 앞 단계를 뺀 금액에서 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
@@ -48,7 +48,7 @@ leadFigure: {"light":"/content-assets/coupon/discount-allocation/diagram-1.light
 
 ## 계산 예시 — 82,000원이 67,000원으로
 
-줄 3개, 쿠폰 3장(모두 함께 쓸 수 있음), 포인트 2,000원을 쓴 주문이다. 안분 단위는 1원이고, 무료배송 기준은 모든 쿠폰을 적용한 뒤 100,000원이다.
+줄 3개, 쿠폰 3장(모두 함께 쓸 수 있음), 포인트 2,000원을 쓴 주문이다. 쿠폰 A는 의류 10% · 최대 5,000원(상품 쿠폰), B는 5만 원 이상 주문에 5,000원(주문 쿠폰), C는 무료배송(배송비 쿠폰)이다. 배송비는 3,000원이고, 모든 쿠폰을 적용한 뒤 상품 금액이 100,000원 이상이면 무료다. 안분 단위는 1원이다.
 
 <figure class="diagram"><img src="/content-assets/coupon/discount-allocation/diagram-3.light.svg" alt="계산 예시 — 82,000원이 67,000원으로 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/coupon/discount-allocation/diagram-3.dark.svg" alt="계산 예시 — 82,000원이 67,000원으로 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 

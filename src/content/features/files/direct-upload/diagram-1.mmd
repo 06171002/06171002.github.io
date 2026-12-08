@@ -1,7 +1,7 @@
 sequenceDiagram
     participant b as 브라우저
     participant a as 서비스 서버
-    participant f as 파일 서버
+    participant f as 업로드 서버
     participant st as 저장소
     a->>f: ① 업로드 주소 발급 (API 키)
     f-->>a: 파일 ID · 서명된 주소

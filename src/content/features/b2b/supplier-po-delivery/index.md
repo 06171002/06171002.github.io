@@ -17,10 +17,12 @@ leadFigure: {"light":"/content-assets/b2b/supplier-po-delivery/diagram-1.light.s
 
 공급사는 주문 때 자동으로 나뉜 발주(PO)를 받아 접수 → 출고(운송장) → 배송중 → 배송완료로 처리한다. 이 흐름에서 네 가지가 걸렸다.
 
-- 발주 라인은 같은 상품을 주문한 여러 주문 라인을 합친 것이라, 여러 운송장으로 나눠 출고하면 "이 운송장이 어느 주문 건인가"를 잃는다. 고객별 배송 현황도 부분 정산도 안 된다.
-- 같은 곳으로 가는 여러 배송을 한 박스로 묶으면, 작업자가 같은 운송장번호를 건마다 입력해야 한다.
-- 수십 · 수백 건의 운송장을 화면에서 한 건씩 넣을 수는 없다.
-- 배송완료는 공급사 수기 · 관리자 수기 · 택배 추적 배치 세 곳에서 일어난다. 각자 구현하면 로직이 어긋난다.
+- ① 발주 라인은 같은 상품을 주문한 여러 주문 라인을 합친 것이라, 여러 운송장으로 나눠 출고하면 "이 운송장이 어느 주문 건인가"를 잃는다. 고객별 배송 현황도 부분 정산도 안 된다.
+- ② 같은 곳으로 가는 여러 배송을 한 박스로 묶으면, 작업자가 같은 운송장번호를 건마다 입력해야 한다.
+- ③ 수십 · 수백 건의 운송장을 화면에서 한 건씩 넣을 수는 없다.
+- ④ 배송완료는 공급사 수기 · 관리자 수기 · 택배 추적 배치 세 곳에서 일어난다. 각자 구현하면 로직이 어긋난다.
+
+여기에 더해, 취소를 누가 했는지 따로 세야 했다.
 
 <figure class="diagram"><img src="/content-assets/b2b/supplier-po-delivery/diagram-1.light.svg" alt="발주에서 배송완료까지 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/b2b/supplier-po-delivery/diagram-1.dark.svg" alt="발주에서 배송완료까지 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
@@ -74,9 +76,9 @@ leadFigure: {"light":"/content-assets/b2b/supplier-po-delivery/diagram-1.light.s
 
 ---
 
-## 배송완료는 한 곳에서
+## ④ 배송완료는 한 곳에서
 
-<figure class="diagram"><img src="/content-assets/b2b/supplier-po-delivery/diagram-5.light.svg" alt="배송완료는 한 곳에서 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/b2b/supplier-po-delivery/diagram-5.dark.svg" alt="배송완료는 한 곳에서 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
+<figure class="diagram"><img src="/content-assets/b2b/supplier-po-delivery/diagram-5.light.svg" alt="④ 배송완료는 한 곳에서 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/b2b/supplier-po-delivery/diagram-5.dark.svg" alt="④ 배송완료는 한 곳에서 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
 - **공통 완료 처리기** — 공급사 수기 · 관리자 수기 · 택배 추적 배치가 모두 이 하나를 부른다. 배송 레코드 완료 → 발주 라인 상태 → 입고검수 생성(구매사의 자동 입고 설정에 따라) → 검수 상태 집계 → 발주 · 주문 상태 동기화, 다섯 단계를 한 트랜잭션으로 묶었다. 입고할 수량이 0 이하면 검수 생성과 알림을 건너뛰고, 만들어진 라인이 없으면 배치는 알림을 보내지 않는다(멱등).
 - **택배 추적 배치** — 외부 조회 API 는 트랜잭션 밖에서 건별로 부르고, 행 단위 후처리만 짧은 트랜잭션으로 묶었다. 수백 번의 HTTP 동안 DB 커넥션을 쥐지 않기 위해서다. 한 행의 실패는 격리해 배치 전체를 지킨다. 여러 인스턴스의 중복 실행은 ShedLock 으로 막고, 시간 창(출고 1시간 뒤 \~ 21일 전) · 실행 간격 · FIFO + LIMIT 으로 외부 API 호출 수를 제한했다.

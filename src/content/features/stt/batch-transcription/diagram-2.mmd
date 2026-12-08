@@ -1,9 +1,9 @@
 sequenceDiagram
     participant c as 부르는 쪽
-    participant e as 받아쓰기 입구
-    participant w as 받아쓰기
+    participant e as STT 입구
+    participant w as STT
     c->>e: 파일 · 나오는 대로 받기
-    e->>w: 받아쓰기 시작
+    e->>w: STT 시작
     w-->>c: 문장 1 · 시작 · 끝 시각
     w-->>c: 문장 2 · 시작 · 끝 시각
     c--xe: 연결을 끊음

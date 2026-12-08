@@ -10,7 +10,7 @@ draft: false
 cover: null
 notionEditedAt: "2026-11-10"
 description: null
-glance: {"headline":"여러 번 나눠 반품해도 합계가 한 번에 취소한 값과 같고, 어느 클레임에서도 환불액이 음수가 되지 않게 했다","problem":["클레임마다 그 몫만 따로 내리면 버린 끝전이 쌓여, 나눠 반품한 합계가 한 번에 취소한 값보다 작아질 수 있다.","금액 · 쿠폰 · 포인트를 항목마다 내리던 처음 규칙은, 쿠폰과 포인트로 거의 다 낸 줄에서 한 클레임이 +1원, 다음 클레임이 −1원이 될 수 있었다."],"solution":["줄의 몫을 '전체 × 누적 취소 수량 ÷ 수량'을 내린 값으로 두고, 이번 클레임의 몫은 이번 누적에서 지난 누적을 뺀다.","환불 예정액을 결제 금액에서 바로 누적해 내리고, 취소 금액은 환불 예정액 + 쿠폰 차감 + 포인트 환불로 낸다."],"result":["무작위 주문 5,000건을 나눠 취소한 합계가 한 번에 취소한 값과 같고, 모든 클레임에서 환불 예정액이 0 이상이다(테스트).","설계 예시의 두 번 반품이 환불 예정액 16,813원 · 16,814원으로, 합 33,627원이 그 줄의 결제 금액과 같다."]}
+glance: {"headline":"여러 번 나눠 반품해도 합계가 한 번에 취소한 값과 같고, 어느 클레임에서도 환불액이 음수가 되지 않게 했다","problem":["클레임마다 그 몫만 따로 내리면 버린 끝전이 쌓여, 나눠 반품한 합계가 한 번에 취소한 값보다 작아질 수 있다.","금액 · 쿠폰 · 포인트를 항목마다 내리던 처음 규칙은, 쿠폰과 포인트로 거의 다 낸 줄에서 한 클레임이 +1원, 다음 클레임이 −1원이 될 수 있었다."],"solution":["줄의 몫을 '전체 × 누적 취소 수량 ÷ 수량'을 내린 값으로 두고, 이번 클레임의 몫은 이번 누적에서 지난 누적을 뺀다.","환불 예정액을 결제 금액에서 바로 누적해 내리고, 취소 금액은 환불 예정액 + 쿠폰 차감 + 포인트 환불로 낸다."],"result":["무작위 주문 5,000건을 나눠 취소한 합계가 한 번에 취소한 값과 같고, 모든 클레임에서 환불 예정액이 0 이상이다(테스트).","셔츠 2개 줄(결제 33,627원)을 하나씩 두 번 반품하면 환불 예정액이 16,813원 · 16,814원이고, 합 33,627원이 그 줄의 결제 금액과 같다."]}
 leadFigure: {"light":"/content-assets/coupon/partial-refund/diagram-2.light.svg","dark":"/content-assets/coupon/partial-refund/diagram-2.dark.svg","alt":"따로 내리면 −1원이 됐다 다이어그램"}
 ---
 
@@ -20,14 +20,14 @@ leadFigure: {"light":"/content-assets/coupon/partial-refund/diagram-2.light.svg"
 
 <figure class="diagram"><img src="/content-assets/coupon/partial-refund/diagram-1.light.svg" alt="누적으로 나눈다 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/coupon/partial-refund/diagram-1.dark.svg" alt="누적으로 나눈다 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
-결제 금액, 쿠폰마다의 할인, 포인트 종류마다의 사용액을 각각 이렇게 나눈다.
+결제 금액, 쿠폰마다의 할인, 포인트 종류마다의 사용액을 각각 이렇게 나눈다. 나눈 몫이 클레임의 환불 예정액(고객에게 돌려줄 결제 금액) · 쿠폰 차감(환불에서 빼는 쿠폰 몫) · 포인트 환불(돌려주는 포인트)이고, 셋을 더하면 취소 금액(취소한 줄 금액)이다.
 
 ---
 
 ## 따로 내리면 −1원이 됐다
 
 처음 규칙은 취소 금액 · 쿠폰 차감 · 포인트 환불을 항목마다 따로 누적해 내리고, 환불 예정액을 '취소 금액 − 쿠폰 차감 − 포인트 환불'로 냈다. 합계는 맞지만 **쿠폰과 포인트로 거의 다 낸 줄**에서는 한 클레임이 +1원, 다음 클레임이 −1원이 될 수 있었다. 규칙을 코드로 옮기다 나온 문제다.\
-예: 2개 10,000원인 줄을 쿠폰 5,001원 + 포인트 4,999원으로 전액 결제하고 하나씩 반품한다.
+예: 2개 10,000원인 줄을 쿠폰 5,001원 + 포인트 4,999원으로 전액 결제하고 하나씩 반품하면, 첫 번째는 5,000 − 2,500 − 2,499 = +1원, 두 번째는 5,000 − 2,501 − 2,500 = −1원이다.
 
 <figure class="diagram"><img src="/content-assets/coupon/partial-refund/diagram-2.light.svg" alt="따로 내리면 −1원이 됐다 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/coupon/partial-refund/diagram-2.dark.svg" alt="따로 내리면 −1원이 됐다 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
@@ -35,16 +35,16 @@ leadFigure: {"light":"/content-assets/coupon/partial-refund/diagram-2.light.svg"
 
 ## 환불 예정액을 결제 금액에서 바로 낸다
 
-세 안을 놓고 **안 2**로 정했다. 환불 예정액을 줄의 **결제 금액**에서 바로 누적해 내리고, 취소 금액은 따로 내리지 않고 **환불 예정액 + 쿠폰 차감 + 포인트 환불**로 낸다. 결제 금액은 0 이상이니 어느 클레임에서도 환불 예정액이 0 이상이고, 합계도 맞는다. 대신 취소 금액이 '줄 금액 ÷ 수량'과 몇 원 다를 수 있다.
+음수를 그대로 두거나 0으로 올리는 안(아래 표)도 있었지만, 환불 예정액을 줄의 **결제 금액**에서 바로 누적해 내리기로 정했다. 그리고 취소 금액은 따로 내리지 않고 **환불 예정액 + 쿠폰 차감 + 포인트 환불**로 낸다. 결제 금액은 0 이상이니 어느 클레임에서도 환불 예정액이 0 이상이고, 합계도 맞는다. 대신 취소 금액이 '줄 금액 ÷ 수량'과 몇 원 다를 수 있다.
 
 <figure class="diagram"><img src="/content-assets/coupon/partial-refund/diagram-3.light.svg" alt="환불 예정액을 결제 금액에서 바로 낸다 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/coupon/partial-refund/diagram-3.dark.svg" alt="환불 예정액을 결제 금액에서 바로 낸다 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
 <div class="table-wrap">
 
-| 고르지 않은 안                                   | 이유                               |
-| ------------------------------------------ | -------------------------------- |
-| 안 1 — 그대로 두고, 음수는 쇼핑몰이 0으로 본다(연동 가이드에 적는다) | 그 줄에서 몇 원을 더 환불하게 된다             |
-| 안 3 — 엔진이 음수를 0으로 올린다                      | 그 줄의 환불 합계가 결제 금액보다 몇 원 많아질 수 있다 |
+| 고르지 않은 안                             | 이유                               |
+| ------------------------------------ | -------------------------------- |
+| 그대로 두고, 음수는 쇼핑몰이 0으로 본다(연동 가이드에 적는다) | 그 줄에서 몇 원을 더 환불하게 된다             |
+| 엔진이 음수를 0으로 올린다                      | 그 줄의 환불 합계가 결제 금액보다 몇 원 많아질 수 있다 |
 
 </div>
 

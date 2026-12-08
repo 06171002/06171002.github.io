@@ -1,6 +1,6 @@
 sequenceDiagram
     participant f as 긴 파일
-    participant l as 받아쓰기 잠금
+    participant l as STT 잠금
     participant r as 실시간 문장
     rect rgba(220, 80, 70, 0.14)
         Note over f,r: 파일 전체에 잠금을 잡으면
@@ -10,6 +10,6 @@ sequenceDiagram
     rect rgba(60, 160, 90, 0.14)
         Note over f,r: 한 걸음마다 잡았다 놓으면
         f->>l: 잡음 → 한 걸음 → 놓음
-        r->>l: 걸음 사이에 잡을 수 있음 → 받아쓰기 → 놓음
+        r->>l: 걸음 사이에 잡을 수 있음 → STT → 놓음
         f->>l: 잡음 → 다음 한 걸음
     end

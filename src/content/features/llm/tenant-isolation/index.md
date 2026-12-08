@@ -11,12 +11,12 @@ cover: null
 notionEditedAt: "2026-11-05"
 description: null
 glance: {"headline":"공급자 계정 하나를 여러 서비스가 함께 써도 남의 파일 · 컨테이너에 닿지 못하게 — 게이트웨이가 누가 만든 자료인지 장부로 확인한다","problem":["모든 테넌트가 공급자 계정 하나를 함께 쓰고, 공급자는 키만 맞으면 어떤 자료든 ID로 내준다. 처음 구현에서는 남의 파일 ID를 요청의 도구 결과 안에 넣어 보내면 그대로 공급자로 갈 수 있었다.","공급자 문서와 달리 지운 파일이 30초 뒤에도 벡터 스토어 목록에 남아 있었고 저장량도 그대로였다."],"solution":["게이트웨이로 만든 자료마다 만든 테넌트를 장부에 적고, 요청 본문 어디에 넣은 ID든 찾아 확인한다. 남의 것과 없는 것은 같은 404로 답하고 공급자에 보내지 않는다.","답에 새로 나온 ID는 클라이언트에 넘기기 전에 장부에 적고, 파일을 지울 때는 그 테넌트의 벡터 스토어에서 먼저 뺀다."],"result":["실제 공급자 확인에서 다른 테넌트의 파일 · 벡터 스토어 · 컨테이너 ID는 모두 404였고 공급자에 가지 않았다(로컬, 일회용 테넌트).","리뷰에서 찾은 두 구멍(도구 결과 속 남의 파일 ID, 답에 심은 남의 컨테이너 ID)을 테스트로 재현해 막았고, ID를 받은 순간 바로 써도 200임을 테스트로 고정했다."]}
-leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg","dark":"/content-assets/llm/tenant-isolation/diagram-1.dark.svg","alt":"한눈에 보는 흐름 다이어그램"}
+leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg","dark":"/content-assets/llm/tenant-isolation/diagram-1.dark.svg","alt":"요청은 넓게, 답은 좁게 다이어그램"}
 ---
 
-## 개요
+## 계정은 하나, 경계는 게이트웨이가 — 주인 장부로 확인한다
 
-여러 사내 서비스(테넌트)가 이 게이트웨이로 OpenAI · Anthropic 모델을 쓰고, 공급자 계정은 **하나를 함께** 쓴다. 공급자는 키만 맞으면 계정 안의 어떤 \*\*파일 · 벡터 스토어(검색용 저장소) · 컨테이너(코드가 도는 임시 작업 공간)\*\*든 ID로 내준다. 공급자 눈에는 모든 요청의 주인이 같기 때문이다.\
+여러 사내 서비스(테넌트)가 이 게이트웨이로 OpenAI · Anthropic 모델을 쓰고, 공급자 계정은 **하나를 함께** 쓴다. 공급자는 키만 맞으면 계정 안의 어떤 <strong>파일 · 벡터 스토어(검색용 저장소) · 컨테이너(코드가 도는 임시 작업 공간)</strong>든 ID로 내준다. 공급자 눈에는 모든 요청의 주인이 같기 때문이다.\
 그래서 테넌트 사이의 경계는 게이트웨이가 지켜야 한다. 여러 회사가 창고 하나를 같은 열쇠로 쓰는 것과 같다 — 창고지기(공급자)는 열쇠만 맞으면 번호표대로 상자를 내주므로, 입구(게이트웨이)에서 **이 상자를 맡긴 회사가 맞는지 장부로 확인**한다.
 
 <div class="table-wrap">
@@ -29,7 +29,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 ---
 
-## 왜 필요했나 (Problem)
+## 구멍 셋 — 숨긴 남의 ID · 방금 만든 내 ID · 지운 파일
 
 <aside class="callout tone-scenario" data-icon="🎯">
 
@@ -56,9 +56,9 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 ---
 
-## 한눈에 보는 흐름
+## 요청은 넓게, 답은 좁게
 
-<figure class="diagram"><img src="/content-assets/llm/tenant-isolation/diagram-1.light.svg" alt="한눈에 보는 흐름 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/llm/tenant-isolation/diagram-1.dark.svg" alt="한눈에 보는 흐름 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
+<figure class="diagram"><img src="/content-assets/llm/tenant-isolation/diagram-1.light.svg" alt="요청은 넓게, 답은 좁게 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/llm/tenant-isolation/diagram-1.dark.svg" alt="요청은 넓게, 답은 좁게 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
 <aside class="callout tone-blue" data-icon="🧭">
 
@@ -69,7 +69,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 ---
 
-## 검토한 대안
+## 고르지 않은 안과 이유
 
 <div class="table-wrap">
 
@@ -84,9 +84,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 ---
 
-## 핵심 설계 결정
-
-### 1. 주인 장부 — 게이트웨이로 만든 자료만 적는다
+## 주인 장부 — 게이트웨이로 만든 자료만 적는다
 
 <aside class="callout tone-blue" data-icon="📒">
 
@@ -97,7 +95,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 </aside>
 
-### 2. 남의 것과 없는 것은 같은 404
+## 남의 것과 없는 것은 같은 404
 
 <aside class="callout tone-orange" data-icon="🔎">
 
@@ -108,7 +106,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 </aside>
 
-### 3. 새 ID는 넘기기 전에 적는다
+## 새 ID는 넘기기 전에 적는다
 
 <aside class="callout tone-orange" data-icon="✍️">
 
@@ -120,7 +118,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 </aside>
 
-### 4. 공급자가 하지 않는 일은 게이트웨이가 맡는다
+## 공급자가 하지 않는 일은 게이트웨이가 맡는다
 
 <aside class="callout tone-green" data-icon="🧹">
 
@@ -132,7 +130,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 ---
 
-## 설계가 만든 결과 (Result)
+## 결과 — 남의 ID는 공급자에 가지 않는다
 
 <aside class="callout tone-blue" data-icon="📊">
 
@@ -169,9 +167,9 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 ---
 
-## 실측이 바꾼 것
+## 실측이 바꾼 것 — 문서와 다르게 움직인 공급자
 
-### 1. 지운 파일이 벡터 스토어에 남았다 (2026-11-02)
+### 지운 파일이 벡터 스토어에 남았다 (2026-11-02)
 
 <aside class="callout tone-red" data-icon="🔍">
 
@@ -186,7 +184,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 </aside>
 
-### 2. 만료된 컨테이너는 ID 없는 400으로 왔다 (2026-11-05)
+### 만료된 컨테이너는 ID 없는 400으로 왔다 (2026-11-05)
 
 <aside class="callout tone-red" data-icon="🔍">
 

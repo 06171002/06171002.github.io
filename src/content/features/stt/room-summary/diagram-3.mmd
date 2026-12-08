@@ -2,8 +2,8 @@ sequenceDiagram
     participant a as A 의 마무리
     participant r as 방 기록
     participant b as B 의 마무리
-    a->>r: 아직 받아쓰는 참가자 → 0명
-    b->>r: 아직 받아쓰는 참가자 → 0명
+    a->>r: 아직 STT 중인 참가자 → 0명
+    b->>r: 아직 STT 중인 참가자 → 0명
     a->>r: '진행 중'이면 '요약 중'으로 → 1줄 바뀜
     b->>r: '진행 중'이면 '요약 중'으로 → 0줄
     Note over a,b: 줄을 바꾼 A 만 요약한다 — 둘이 동시에 나가도 요약은 한 번
