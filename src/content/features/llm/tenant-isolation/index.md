@@ -62,7 +62,7 @@ leadFigure: {"light":"/content-assets/llm/tenant-isolation/diagram-1.light.svg",
 
 <aside class="callout tone-blue" data-icon="🧭">
 
-<strong>요청은 넓게, 답은 좁게.</strong> 요청에서는 ID를 어느 칸에 숨겨도 찾아 막고, 답에서는 공급자가 ID를 두는 자리만 읽는다.\
+요청에서는 ID를 어느 칸에 숨겨도 찾아 막고, 답에서는 공급자가 ID를 두는 자리만 읽는다.\
 답을 넓게 읽으면, 테넌트가 답에 되돌아오도록 심어 둔 남의 ID가 내 것으로 적힌다 — 리뷰에서 찾은 두 번째 구멍이었다.
 
 </aside>
