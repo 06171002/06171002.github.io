@@ -48,7 +48,7 @@ leadFigure: {"light":"/content-assets/files/security-checklist/diagram-1.light.s
 
 ## 업로드 검사 순서 — 싼 검사부터
 
-서버를 거치는 업로드는 아래 순서로 거른다. 앞 단계에서 떨어질 파일은 뒤의 비싼 검사(악성코드 검사 · 이미지 처리)에 보내지 않는다.
+서버를 거치는 업로드는 인증 → 이름 · 크기 → 실제 형식 → 악성코드 → 픽셀 수 순서로 거른다. 앞 단계에서 떨어질 파일은 뒤의 비싼 검사(악성코드 검사 · 이미지 처리)에 보내지 않는다.
 
 <figure class="diagram"><img src="/content-assets/files/security-checklist/diagram-2.light.svg" alt="업로드 검사 순서 — 싼 검사부터 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/files/security-checklist/diagram-2.dark.svg" alt="업로드 검사 순서 — 싼 검사부터 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 

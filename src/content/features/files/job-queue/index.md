@@ -10,7 +10,7 @@ draft: false
 cover: null
 notionEditedAt: "2026-11-11"
 description: null
-glance: {"headline":"메시지 브로커 없이 DB 로 만든 작업 대기열에서, 임대를 잃은 작업이 남의 파일을 지울 수 있던 구멍을 임대 토큰으로 막았다","problem":["처리가 임대 기한을 넘기면 작업이 회수되어 다른 작업자가 같은 업로드를 또 처리한다.","결과 기록이 누가 잡았는지 보지 않아, 늦게 끝난 실행이 같은 키에 먼저 등록된 파일의 내용을 지울 수 있었다."],"solution":["작업을 잡을 때마다 새 임대 토큰을 적어, 다시 잡히면 먼저 잡았던 작업자의 토큰이 무효가 되게 했다.","기한 연장 · 결과 기록 · 파일 등록 · 저장소 삭제 전에 자기 토큰이 아직 맞는지 확인해, 늦게 끝난 작업자는 아무것도 하지 않고 멈춘다."],"result":["묵은 토큰의 연장 · 성공 · 재시도 · 실패 기록이 모두 거부되고, 임대를 잃은 처리는 등록도 삭제도 하지 않는다(테스트).","두 서버를 띄운 통합 테스트에서 엇갈려 처리한 직접 업로드 6개가 각각 한 번에 처리되고, 주기 작업은 회차마다 한 서버만 돌았다."]}
+glance: {"headline":"메시지 브로커 없이 DB 로 만든 작업 대기열에서, 임대를 잃은 작업이 남의 파일을 지울 수 있던 구멍을 임대 토큰으로 막았다","problem":["처리가 임대 기한을 넘기면 작업이 회수되어 다른 작업자가 같은 업로드를 또 처리한다.","결과 기록이 누가 잡았는지 보지 않아, 늦게 끝난 실행이 같은 저장 위치에 먼저 등록된 파일의 내용을 지울 수 있었다 — 실제로 일어난 일이 아니라 코드를 읽어 찾은 결함이다."],"solution":["작업을 잡을 때마다 새 임대 토큰을 적어, 다시 잡히면 먼저 잡았던 작업자의 토큰이 무효가 되게 했다.","기한 연장 · 결과 기록 · 파일 등록 · 저장소 삭제 전에 자기 토큰이 아직 맞는지 확인해, 늦게 끝난 작업자는 아무것도 하지 않고 멈춘다."],"result":["묵은 토큰의 연장 · 성공 · 재시도 · 실패 기록이 모두 거부되고, 임대를 잃은 처리는 등록도 삭제도 하지 않는다(테스트).","두 서버를 띄운 통합 테스트에서 엇갈려 처리한 직접 업로드 6개가 각각 한 번에 처리되고, 주기 작업은 회차마다 한 서버만 돌았다."]}
 leadFigure: {"light":"/content-assets/files/job-queue/diagram-2.light.svg","dark":"/content-assets/files/job-queue/diagram-2.dark.svg","alt":"임대를 잃은 작업이 남의 파일을 지울 수 있었다 다이어그램"}
 ---
 
@@ -20,7 +20,7 @@ leadFigure: {"light":"/content-assets/files/job-queue/diagram-2.light.svg","dark
 
 <figure class="diagram"><img src="/content-assets/files/job-queue/diagram-1.light.svg" alt="메시지 브로커 없이 DB 로 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/files/job-queue/diagram-1.dark.svg" alt="메시지 브로커 없이 DB 로 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
-- 작업자는 SKIP LOCKED 로 남이 잡은 행을 건너뛰며 작업을 집고, 집을 때 **임대 기한**을 적는다.
+- 작업자는 SKIP LOCKED 로 남이 잡은 행을 건너뛰며 작업을 집고, 집을 때 **임대 기한**(작업자가 그 작업을 맡아 둘 수 있는 시한)을 적는다.
 - 실패하면 시도할 때마다 두 배로 늘어나는 간격 뒤에 다시 하고, 정한 횟수를 넘으면 실패로 끝내며 마무리 처리를 부른다.
 - 주기 작업이 임대 기한이 지난 작업을 대기로 되돌린다. 처리 중에 서버가 죽어도 작업이 사라지지 않는다.
 

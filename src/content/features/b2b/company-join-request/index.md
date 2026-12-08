@@ -39,7 +39,7 @@ leadFigure: {"light":"/content-assets/b2b/company-join-request/diagram-2.light.s
 
 <figure class="diagram"><img src="/content-assets/b2b/company-join-request/diagram-2.light.svg" alt="승인하면 만들어지는 것 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/b2b/company-join-request/diagram-2.dark.svg" alt="승인하면 만들어지는 것 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
-여기서 순서가 설계된 곳이 하나 있다. 슈퍼관리자의 로그인 계정은 별도 계정 서비스(IAM)에 만드는데, 그쪽은 따로 커밋돼 우리 트랜잭션이 롤백돼도 되돌아가지 않는다.
+여기서 순서가 설계된 곳이 하나 있다. 슈퍼관리자의 로그인 계정은 별도 계정 서비스(IAM)에 만드는데, 그쪽은 따로 커밋돼 우리 트랜잭션이 롤백돼도 되돌아가지 않는다. 계정을 먼저 만들면, 뒤 단계가 실패했을 때 남은 고아 계정이 아이디를 차지해 다시 승인해도 계속 막힌다. 그래서 계정 생성을 트랜잭션의 맨 마지막에 두어, 앞 단계가 실패하면 계정까지 가지 않게 했다.
 
 <figure class="diagram"><img src="/content-assets/b2b/company-join-request/diagram-3.light.svg" alt="승인하면 만들어지는 것 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/b2b/company-join-request/diagram-3.dark.svg" alt="승인하면 만들어지는 것 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 

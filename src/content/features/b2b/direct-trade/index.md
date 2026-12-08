@@ -15,7 +15,7 @@ leadFigure: {"light":"/content-assets/b2b/direct-trade/diagram-1.light.svg","dar
 
 ## 직거래는 상품이 아니라 '관계'의 속성이다
 
-운영 중이던 대행 트랙 위에, 구매기업이 공급사와 직접 거래하는 트랙을 얹었다. 새로 만드는 일이 아니라 돌아가는 파이프라인을 고치는 일이었다. 운영사가 거래 당사자에서 빠지므로 판정 → 장바구니 → 주문 → 정산 → 클레임 → 통계까지 모든 계층에서 운영사를 걷어내야 했다.\
+운영 중이던 대행 트랙(운영사가 거래 당사자로 끼는 거래 방식) 위에, 구매기업이 공급사와 직접 거래하는 트랙을 얹었다. 새로 만드는 일이 아니라 돌아가는 파이프라인을 고치는 일이었다. 운영사가 거래 당사자에서 빠지므로 판정 → 장바구니 → 주문 → 정산 → 클레임 → 통계까지 모든 계층에서 운영사를 걷어내야 했다.\
 같은 상품이라도 A기업에겐 직거래, B기업에겐 대행이다. 개발 데이터에서도 한 품목이 1개 기업에는 고객사 소유, 51개 기업에는 운영사 소유였다. 상품에 플래그 하나로는 표현할 수 없어서 **표준품목의 소유자 × 그 고객사와의 연결**, 두 축으로 판정한다.
 
 <figure class="diagram"><img src="/content-assets/b2b/direct-trade/diagram-1.light.svg" alt="직거래는 상품이 아니라 '관계'의 속성이다 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/b2b/direct-trade/diagram-1.dark.svg" alt="직거래는 상품이 아니라 '관계'의 속성이다 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>

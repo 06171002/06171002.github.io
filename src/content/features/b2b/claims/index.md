@@ -4,7 +4,7 @@ slug: "claims"
 project: "b2b"
 order: 4
 domain: "거래"
-keywords: ["헤더-라인-수거 3계층 상태머신","부분 클레임 금액 배분(잔여 비례+마지막 흡수)","마이너스 PO 정산","포인트 FIFO 환수"]
+keywords: ["헤더-라인-수거 3계층 상태머신","부분 클레임 금액 배분(잔여 비례+마지막 흡수)","마이너스 PO 정산","포인트 최신순 환수"]
 evidence: ["tested","measured"]
 draft: false
 cover: null

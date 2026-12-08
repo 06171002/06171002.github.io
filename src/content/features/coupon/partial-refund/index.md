@@ -16,7 +16,7 @@ leadFigure: {"light":"/content-assets/coupon/partial-refund/diagram-2.light.svg"
 
 ## 누적으로 나눈다
 
-확정한 주문은 줄마다 여러 번 나눠 반품할 수 있다. 클레임마다 그 클레임의 몫만 따로 계산해 내리면 버린 끝전이 쌓여, 나눠 취소한 합계가 한 번에 취소한 값보다 작아질 수 있다. 그래서 **누적**으로 계산한다. 수량 q개인 줄에서 지금까지 c개를 취소했으면 그 줄의 몫은 '전체 × c ÷ q'를 내린 값이고, 이번 클레임의 몫은 **이번 누적에서 지난 누적을 뺀 값**이다. 모두 취소하면 누적이 전체가 되므로, 몇 번에 나눠도 합계가 한 번에 취소한 값과 같다.
+확정한 주문은 줄마다 여러 번 나눠 반품할 수 있다. 클레임(반품 · 취소 요청 한 건)마다 그 클레임의 몫만 따로 계산해 내리면 버린 끝전이 쌓여, 나눠 취소한 합계가 한 번에 취소한 값보다 작아질 수 있다. 그래서 **누적**으로 계산한다. 수량 q개인 줄에서 지금까지 c개를 취소했으면 그 줄의 몫은 '전체 × c ÷ q'를 내린 값이고, 이번 클레임의 몫은 **이번 누적에서 지난 누적을 뺀 값**이다. 모두 취소하면 누적이 전체가 되므로, 몇 번에 나눠도 합계가 한 번에 취소한 값과 같다.
 
 <figure class="diagram"><img src="/content-assets/coupon/partial-refund/diagram-1.light.svg" alt="누적으로 나눈다 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/coupon/partial-refund/diagram-1.dark.svg" alt="누적으로 나눈다 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 

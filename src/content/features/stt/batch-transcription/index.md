@@ -10,7 +10,7 @@ draft: false
 cover: null
 notionEditedAt: "2026-11-11"
 description: null
-glance: {"headline":"녹음 파일을 문장별 시각과 함께 받아쓰고, 확인하다 찾은 PyAV 판 호환 문제를 판 고정과 테스트로 막았다","problem":["상담 녹음 파일은 문장마다 시각이 있어야 하고, 말소리가 없는 녹음도 정상 결과로 다뤄야 한다.","로컬 확인에서 파일 받아쓰기가 모두 '소리를 읽지 못함'으로 실패했다 — 실시간 받아쓰기는 멀쩡했다."],"solution":["문장마다 시작 · 끝 시각을 붙여 한 번에 또는 나오는 대로 보내고, 부르는 쪽이 떠나면 다음 문장에서 멈춘다.","faster-whisper 가 파일을 열 때 넘기는 인자를 PyAV 19 가 없앤 것이 원인이라, 19 미만으로 고정하고 설치된 PyAV 로 작은 파일을 실제로 여는 테스트를 더했다."],"result":["로컬에서 17.4초 음성 파일이 2.7초에 문장 셋과 시각으로 돌아왔고, 나오는 대로 받기는 문장 셋 → 끝 → 종료 순서로 왔다.","PyAV 19 가 깔린 환경에서는 그 테스트가 같은 오류로 실패한다.","앱의 녹음 파일 올리기는 바로 돌려주고 뒤에서 받아쓰며, 서비스에는 파일 이름 대신 확장자만 보낸다(앱 테스트 5개 통과)."]}
+glance: {"headline":"녹음 파일을 문장별 시각과 함께 받아쓰고, 확인하다 찾은 PyAV 판(버전) 호환 문제를 판 고정과 테스트로 막았다","problem":["상담 녹음 파일은 문장마다 시각이 있어야 하고, 말소리가 없는 녹음도 정상 결과로 다뤄야 한다.","로컬 확인에서 파일 받아쓰기가 모두 '소리를 읽지 못함'으로 실패했다 — 실시간 받아쓰기는 멀쩡했다."],"solution":["문장마다 시작 · 끝 시각을 붙여 한 번에 또는 나오는 대로 보내고, 부르는 쪽이 떠나면 다음 문장에서 멈춘다.","faster-whisper 가 파일을 열 때 넘기는 인자를 PyAV 19 가 없앤 것이 원인이라, 19 미만으로 고정하고 설치된 PyAV 로 작은 파일을 실제로 여는 테스트를 더했다."],"result":["로컬에서 17.4초 음성 파일이 2.7초에 문장 셋과 시각으로 돌아왔고, 나오는 대로 받기는 문장 셋 → 끝 → 종료 순서로 왔다.","PyAV 19 가 깔린 환경에서는 그 테스트가 같은 오류로 실패한다.","앱의 녹음 파일 올리기는 바로 돌려주고 뒤에서 받아쓰며, 서비스에는 파일 이름 대신 확장자만 보낸다(앱 테스트 5개 통과)."]}
 leadFigure: {"light":"/content-assets/stt/batch-transcription/diagram-1.light.svg","dark":"/content-assets/stt/batch-transcription/diagram-1.dark.svg","alt":"문장마다 시각을 붙여, 한 번에 또는 나오는 대로 다이어그램"}
 ---
 
@@ -43,11 +43,11 @@ leadFigure: {"light":"/content-assets/stt/batch-transcription/diagram-1.light.sv
 
 ---
 
-## 확인하다 찾은 PyAV 판 문제
+## 확인하다 찾은 PyAV 판(버전) 문제
 
 로컬 확인에서 파일 받아쓰기가 모두 '소리를 읽지 못함'으로 실패했다. 실시간 받아쓰기는 멀쩡했다.
 
-<figure class="diagram"><img src="/content-assets/stt/batch-transcription/diagram-4.light.svg" alt="확인하다 찾은 PyAV 판 문제 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/stt/batch-transcription/diagram-4.dark.svg" alt="확인하다 찾은 PyAV 판 문제 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
+<figure class="diagram"><img src="/content-assets/stt/batch-transcription/diagram-4.light.svg" alt="확인하다 찾은 PyAV 판(버전) 문제 다이어그램" class="diagram-light" loading="lazy" decoding="async"><img src="/content-assets/stt/batch-transcription/diagram-4.dark.svg" alt="확인하다 찾은 PyAV 판(버전) 문제 다이어그램" class="diagram-dark" loading="lazy" decoding="async"></figure>
 
 - **원인** — faster-whisper(1.2.1)가 파일을 열 때 넘기는 인자 하나를 PyAV 19 가 없앴다. 서버 이미지는 PyAV 판을 고정하지 않고 설치하므로, 다음 이미지 빌드에서 그대로 들어갈 수 있었다. 기존 음성 파일 요약도 같은 길로 파일을 연다.
 - **고친 것** — PyAV 를 19 미만으로 고정했다. 그리고 **설치된 PyAV 로 작은 파일(1초 · 스테레오 · 44.1kHz)을 실제로 열어 16kHz 모노 1초가 되는지** 보는 테스트를 더했다. 받아쓰기 모델 없이 돈다.
@@ -81,9 +81,9 @@ leadFigure: {"light":"/content-assets/stt/batch-transcription/diagram-1.light.sv
 
 <div class="table-wrap">
 
-| 테스트          | 무엇을                                                                                                             |
-| ------------ | --------------------------------------------------------------------------------------------------------------- |
-| 서비스          | 문장별 시각 · 말소리 없는 파일은 빈 결과 · 나오는 대로 받기의 순서 · 읽을 수 없는 파일은 오류 한 줄 · 크기 상한과 인증 · 설치된 PyAV 로 파일 열기 · 요청 기록에 글이 없음     |
-| 앱 (5개 모두 통과) | 올린 파일이 방 하나 · 끝난 작업 하나 · 문장이 됨 · 읽지 못한 파일은 실패한 작업 · 앱이 듣고 있지 않아도 기록 · 기록을 못 만들면 아무것도 보내지 않고 파일을 지움 · 짧은 확장자만 남김 |
+| 테스트                                    | 무엇을                                                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 서비스                                    | 문장별 시각 · 말소리 없는 파일은 빈 결과 · 나오는 대로 받기의 순서 · 읽을 수 없는 파일은 오류 한 줄 · 크기 상한과 인증 · 설치된 PyAV 로 파일 열기 · 요청 기록에 글이 없음     |
+| 앱 (테스트 5개 모두 통과 — 한 테스트가 여러 가지를 함께 본다) | 올린 파일이 방 하나 · 끝난 작업 하나 · 문장이 됨 · 읽지 못한 파일은 실패한 작업 · 앱이 듣고 있지 않아도 기록 · 기록을 못 만들면 아무것도 보내지 않고 파일을 지움 · 짧은 확장자만 남김 |
 
 </div>

@@ -57,7 +57,7 @@ leadFigure: {"light":"/content-assets/b2b/supplier-po-delivery/diagram-1.light.s
 
 ---
 
-## 취소 3트랙 — 수량 보존식
+## 취소 세 갈래 — 수량 보존식
 
 발주 라인은 취소를 누가 했는지 따로 센다. 합쳐 버리면 '누가 왜 취소했는가'가 사라져 정산 · 책임 소재를 가릴 수 없다.
 
