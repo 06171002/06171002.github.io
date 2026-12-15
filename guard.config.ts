@@ -90,3 +90,9 @@ export const publicPatterns: GuardPattern[] = [
     { name: '인스턴스 사양', regex: /\b[a-z]\d[a-z]*\.\d*x?large\b|\b\d+\s*vCPU\b/gi },
     { name: '노션 링크', regex: /notion\.(?:so|site|com)\//gi },
 ];
+
+// 학습 노트(/study/)는 공개된 기술 글을 읽고 정리한 노트라 오픈소스 · 표준의 이름(쿠버네티스 리소스 · 설정값 · 예시 IP)이 곧 본문이다.
+// 위 식별자 규칙은 내 프로젝트의 내부 정보를 막으려는 것이라, 이 페이지들에는 노션 링크 규칙만 남긴다.
+// 금지어는 모든 페이지에서 똑같이 본다 (docs/design.md 6.8). 노트에는 내 회사 · 프로젝트 이야기를 쓰지 않는다
+export const STUDY_PREFIX = 'study/';
+export const studyPatterns: GuardPattern[] = publicPatterns.filter((pattern) => pattern.name === '노션 링크');

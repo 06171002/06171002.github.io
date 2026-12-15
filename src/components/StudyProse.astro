@@ -1,0 +1,8 @@
+---
+// 렌더한 학습 노트 본문을 다듬어 내보낸다 — 표 감싸기 · 출처 표시 꼬리표 (src/lib/study.ts)
+import { polishStudyHtml } from '../lib/study';
+
+const html = polishStudyHtml(await Astro.slots.render('default'));
+---
+
+<Fragment set:html={html} />

@@ -34,4 +34,26 @@ const features = defineCollection({
     }),
 });
 
-export const collections = { features };
+// 학습 노트 — 기술 블로그 글을 읽고 정리한 노트의 공개본. 노션 동기화가 아니라 리포에서 직접 쓰는 Markdown 이다 (docs/design.md 6.8)
+// 파일 이름이 엔트리 id 가 된다 → 라우트 /study/{id}/
+const study = defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/study' }),
+    schema: z.object({
+        title: z.string(),
+        // 목록 · 검색 설명 한 줄 — 무엇을 정리했나
+        summary: z.string().min(1),
+        order: z.number().int(),
+        // 노트를 정리한 날. 화면에는 달까지만 쓴다
+        studiedAt: z.coerce.date(),
+        keywords: z.array(z.string()),
+        // 원문 — 사례와 수치는 원문의 것이라 노트마다 링크를 둔다
+        source: z.object({
+            blog: z.string(),
+            title: z.string(),
+            url: z.string().startsWith('https://'),
+            author: z.string().optional(),
+        }),
+    }),
+});
+
+export const collections = { features, study };

@@ -1,4 +1,5 @@
-// 검색 엔진용 페이지 목록 (docs/design.md 10장). 카드는 기준일을 lastmod 로, 홈 · 프로젝트는 그 안 카드 중 가장 최근 기준일
+// 검색 엔진용 페이지 목록 (docs/design.md 10장). 카드는 기준일을 lastmod 로, 홈 · 프로젝트는 그 안 카드 중 가장 최근 기준일.
+// 학습 노트는 정리한 날
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { projectKeys } from '../data/projects';
@@ -17,6 +18,13 @@ export const GET: APIRoute = async ({ site }) => {
         if (cards.length === 0) continue;
         urls.push({ path: `/${key}/`, lastmod: latest(cards) });
         for (const card of cards) urls.push({ path: `/${key}/${card.id}/`, lastmod: day(card.data.notionEditedAt) });
+    }
+    // 학습 노트 — 노트는 정리한 날, 목록은 그중 가장 최근 (docs/design.md 5.5)
+    const notes = (await getCollection('study')).sort((a, b) => a.data.order - b.data.order);
+    if (notes.length > 0) {
+        const newest = Math.max(...notes.map((note) => note.data.studiedAt.getTime()));
+        urls.push({ path: '/study/', lastmod: day(new Date(newest)) });
+        for (const note of notes) urls.push({ path: `/study/${note.id}/`, lastmod: day(note.data.studiedAt) });
     }
 
     const body = [

@@ -1,9 +1,11 @@
 // 페이지마다 공유 미리보기 이미지를 만든다 → /og/index.png · /og/{project}.png · /og/{project}/{slug}.png
+// · /og/study.png · /og/study/{slug}.png
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { profile } from '../../data/profile';
 import { projectKeys, projects } from '../../data/projects';
 import { renderOg, type OgInput } from '../../lib/og';
+import { STUDY_DESCRIPTION } from '../../lib/study';
 
 export const getStaticPaths = (async () => {
     const entries = await getCollection('features');
@@ -32,6 +34,36 @@ export const getStaticPaths = (async () => {
                 },
             },
         });
+    }
+    // 학습 노트 — 목록은 프로젝트 틀, 노트는 카드 틀에 포인트 색 (docs/design.md 5.5)
+    const notes = await getCollection('study');
+    if (notes.length > 0) {
+        pages.push({
+            params: { path: 'study' },
+            props: {
+                input: {
+                    kind: 'project',
+                    eyebrow: `학습 노트 · ${notes.length}편`,
+                    name: '학습 노트',
+                    summary: STUDY_DESCRIPTION,
+                    tone: 'accent',
+                },
+            },
+        });
+        for (const note of notes) {
+            pages.push({
+                params: { path: `study/${note.id}` },
+                props: {
+                    input: {
+                        kind: 'card',
+                        eyebrow: `학습 노트 · ${note.data.source.blog}`,
+                        title: note.data.title,
+                        keywords: note.data.keywords.slice(0, 4),
+                        tone: 'accent',
+                    },
+                },
+            });
+        }
     }
     for (const entry of entries) {
         const project = projects[entry.data.project];

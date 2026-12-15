@@ -6,7 +6,7 @@
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { publicPatterns } from '../guard.config.ts';
+import { publicPatterns, STUDY_PREFIX, studyPatterns } from '../guard.config.ts';
 import { privateDir, repoRoot } from './sync/env.ts';
 import { scan } from './sync/guard.ts';
 import { loadPrivateConfig } from './sync/private-config.ts';
@@ -273,9 +273,11 @@ function inspect(file: string, rel: string, kind: 'markup' | 'plain', terms: Ter
         if (count > 0) report.denied.set(term.label, { count, inText: text === null || inText > 0 });
     }
 
-    // 공개 규칙: 1차 가드와 같은 scan(guard.config.ts) 을 읽는 글자에 — 금지어는 위에서 따로 봤다
+    // 공개 규칙: 1차 가드와 같은 scan(guard.config.ts) 을 읽는 글자에 — 금지어는 위에서 따로 봤다.
+    // 학습 노트 페이지는 노션 링크 규칙만 (guard.config.ts 의 studyPatterns, docs/design.md 6.8)
     if (text !== null) {
-        for (const hit of scan(text, [])) {
+        const patterns = rel.startsWith(STUDY_PREFIX) ? studyPatterns : publicPatterns;
+        for (const hit of scan(text, [], patterns)) {
             report.patterns.set(hit.rule, [...(report.patterns.get(hit.rule) ?? []), hit.match]);
         }
     }
@@ -304,7 +306,7 @@ function main(): number {
     }
     const terms = deny.terms;
 
-    const counts = { markup: 0, plain: 0, binary: 0 };
+    const counts = { markup: 0, plain: 0, binary: 0, study: 0 };
     const unknown = new Map<string, number>();
     const reports: FileReport[] = [];
     for (const file of listFiles(target)) {
@@ -324,6 +326,7 @@ function main(): number {
             continue;
         }
         counts[kind] += 1;
+        if (kind === 'markup' && rel.startsWith(STUDY_PREFIX)) counts.study += 1;
         const result = inspect(file, rel, kind, terms);
         if (result.denied.size > 0 || result.patterns.size > 0) reports.push(result);
     }
@@ -332,6 +335,9 @@ function main(): number {
     console.log(
         `  검사: 페이지 · SVG ${counts.markup}개, 텍스트 ${counts.plain}개 / 글자 검사 제외(이미지 · 글꼴): ${counts.binary}개`
     );
+    if (counts.study > 0) {
+        console.log(`  학습 노트(${STUDY_PREFIX}) 페이지 ${counts.study}개는 공개 규칙 중 노션 링크만 — 금지어는 같다`);
+    }
     let deniedTotal = 0;
     let patternTotal = 0;
     for (const result of reports) {

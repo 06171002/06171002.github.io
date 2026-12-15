@@ -1,4 +1,4 @@
-import { publicPatterns } from '../../guard.config.ts';
+import { type GuardPattern, publicPatterns } from '../../guard.config.ts';
 
 export interface GuardHit {
     rule: string;
@@ -11,8 +11,8 @@ function unescapeMarkdown(text: string): string {
     return text.replace(/\\([\\`*_{}[\]()#+\-.!|~<>:])/g, '$1');
 }
 
-/** 금지어(대소문자 무시) · 공개 패턴 검사 (docs/design.md 6.5) */
-export function scan(text: string, denylist: string[]): GuardHit[] {
+/** 금지어(대소문자 무시) · 공개 패턴 검사 (docs/design.md 6.5). 학습 노트 페이지는 2차 가드가 patterns 를 줄여 부른다 (6.8) */
+export function scan(text: string, denylist: string[], patterns: readonly GuardPattern[] = publicPatterns): GuardHit[] {
     const hits: GuardHit[] = [];
     const terms = denylist.filter(Boolean).map((term) => term.toLowerCase());
     unescapeMarkdown(text)
@@ -22,7 +22,7 @@ export function scan(text: string, denylist: string[]): GuardHit[] {
             for (const term of terms) {
                 if (lower.includes(term)) hits.push({ rule: '금지어', match: term, line: index + 1 });
             }
-            for (const pattern of publicPatterns) {
+            for (const pattern of patterns) {
                 for (const match of line.matchAll(pattern.regex)) {
                     if (pattern.allow?.includes(match[0])) continue;
                     hits.push({ rule: pattern.name, match: match[0], line: index + 1 });

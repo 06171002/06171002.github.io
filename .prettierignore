@@ -3,5 +3,6 @@ dist/
 .astro/
 pnpm-lock.yaml
 
-# Markdown 은 포맷하지 않는다 — 표 정렬 등으로 diff 가 불어난다. src/content/ 의 Markdown 은 동기화 결과물이다
+# Markdown 은 포맷하지 않는다 — 표 정렬 등으로 diff 가 불어난다. src/content/ 의 Markdown 은 동기화 결과물이고,
+# 직접 쓰는 학습 노트(src/content/study/)는 글자 그림의 빈칸 정렬이 바뀌면 안 된다
 *.md

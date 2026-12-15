@@ -1,0 +1,139 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { getCollection, render } from 'astro:content';
+import StudyProse from '../../components/StudyProse.astro';
+import Base from '../../layouts/Base.astro';
+import { byOrder, markClass, plainHeading, studiedMonth, studyHref } from '../../lib/study';
+import '../../styles/content.css';
+
+// 학습 노트 한 편 (docs/design.md 5.5) — 원문 링크 · 출처 표시 범례 · 목차 · 본문 · 이전/다음
+export async function getStaticPaths() {
+    const notes = (await getCollection('study')).sort(byOrder);
+    const link = (entry: (typeof notes)[number] | undefined) =>
+        entry ? { href: studyHref(entry), title: entry.data.title } : null;
+    return notes.map((entry, index) => ({
+        params: { slug: entry.id },
+        props: { entry, prev: link(notes[index - 1]), next: link(notes[index + 1]) },
+    }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { entry, prev, next } = Astro.props as Props;
+const { Content, headings } = await render(entry);
+const data = entry.data;
+// 목차에는 절 제목만 — 제목 끝의 [배경] 같은 출처 표시는 뺀다
+const toc = headings
+    .filter((heading) => heading.depth === 2)
+    .map((heading) => ({ slug: heading.slug, text: plainHeading(heading.text) }));
+const byline = [data.source.blog, data.source.author].filter(Boolean).join(' · ');
+const legend = [
+    { label: '글', text: '원문 내용' },
+    { label: '배경', text: '따로 공부한 내용' },
+    { label: '추정', text: '근거 없는 추측' },
+];
+---
+
+<Base
+    title={`${data.title} · 학습 노트 · 이상진`}
+    description={data.summary}
+    image={`/og/study/${entry.id}.png`}
+    imageAlt={`학습 노트 — ${data.title}`}
+    type="article"
+    modified={data.studiedAt}
+>
+    <main id="main" class="article">
+        <article class="article-main">
+            <header class="doc-head page-head">
+                <h1 class="page-title">{data.title}</h1>
+                <p class="page-meta">학습 노트 · {studiedMonth(data.studiedAt)} 정리</p>
+                <p class="study-source">
+                    원문 <a href={data.source.url}>「{data.source.title}」</a> · {byline}
+                </p>
+                {data.keywords.length > 0 && (
+                    <ul class="chip-list" aria-label="핵심 키워드">
+                        {data.keywords.map((keyword) => (
+                            <li class="chip">{keyword}</li>
+                        ))}
+                    </ul>
+                )}
+                <p class="study-legend">
+                    {legend.map((item) => (
+                        <span class="study-legend-item">
+                            <span class={markClass(item.label)}>{item.label}</span>
+                            {item.text}
+                        </span>
+                    ))}
+                </p>
+            </header>
+
+            {toc.length > 1 && (
+                <details class="toc-mobile toc">
+                    <summary>목차 {toc.length}</summary>
+                    <ol>
+                        {toc.map((heading) => (
+                            <li>
+                                <a href={`#${heading.slug}`}>{heading.text}</a>
+                            </li>
+                        ))}
+                    </ol>
+                </details>
+            )}
+
+            <div class="prose">
+                <StudyProse>
+                    <Content />
+                </StudyProse>
+            </div>
+
+            {(prev || next) && (
+                <nav class="pager" aria-label="다른 학습 노트">
+                    {prev ? (
+                        <a class="prev" href={prev.href}>
+                            <span>← 이전</span>
+                            {prev.title}
+                        </a>
+                    ) : (
+                        <i />
+                    )}
+                    {next && (
+                        <a class="next" href={next.href}>
+                            <span>다음 →</span>
+                            {next.title}
+                        </a>
+                    )}
+                </nav>
+            )}
+        </article>
+
+        {toc.length > 1 && (
+            <aside class="toc-aside toc" aria-label="목차">
+                <p class="toc-title label">Contents</p>
+                <ol>
+                    {toc.map((heading) => (
+                        <li>
+                            <a href={`#${heading.slug}`}>{heading.text}</a>
+                        </li>
+                    ))}
+                </ol>
+            </aside>
+        )}
+    </main>
+</Base>
+
+<script>
+    // 지금 읽는 절을 목차에 표시한다 (없어도 목차는 동작한다) — 카드 페이지와 같다
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc-aside a')];
+    const byId = new Map(links.map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
+    const observer = new IntersectionObserver(
+        (records) => {
+            for (const record of records) {
+                if (!record.isIntersecting) continue;
+                for (const link of links) link.removeAttribute('aria-current');
+                byId.get(record.target.id)?.setAttribute('aria-current', 'true');
+            }
+        },
+        { rootMargin: '0px 0px -70% 0px' }
+    );
+    for (const heading of document.querySelectorAll('.prose h2[id]')) observer.observe(heading);
+</script>

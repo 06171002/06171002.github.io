@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { byOrder, STUDY_DESCRIPTION, studiedMonth, studyHref } from '../../lib/study';
+
+// 학습 노트 목록 (docs/design.md 5.5). 노트가 하나도 없으면 메뉴에도 나오지 않는다 (Header.astro)
+const notes = (await getCollection('study')).sort(byOrder);
+---
+
+<Base title="학습 노트 · 이상진" description={STUDY_DESCRIPTION} image="/og/study.png">
+    <main id="main" class="container">
+        <header class="page-head">
+            <h1 class="page-title">학습 노트</h1>
+            <p class="page-meta">기술 블로그 글을 읽고 정리한 노트 · {notes.length}편</p>
+        </header>
+
+        <p class="summary">
+            기술 블로그 글을 읽으며 모르던 개념을 묻고 이해한 것을 정리했다. 사례와 수치는 원문의 것이고, 노트에는 따로
+            공부한 배경과 바로잡은 이해를 적었다.
+        </p>
+
+        <section class="notes" aria-labelledby="notes-title">
+            <h2 id="notes-title" class="section-label">
+                Notes {notes.length}
+            </h2>
+            <ol class="row-list">
+                {notes.map((entry) => (
+                    <li>
+                        <a href={studyHref(entry)}>
+                            <span class="row-info">
+                                <span class="row-title">{entry.data.title}</span>
+                                <span class="row-sub">{entry.data.summary}</span>
+                                <span class="row-sub row-source">
+                                    원문 「{entry.data.source.title}」 · {entry.data.source.blog}
+                                </span>
+                            </span>
+                            <span class="row-side">{studiedMonth(entry.data.studiedAt)}</span>
+                        </a>
+                    </li>
+                ))}
+            </ol>
+        </section>
+    </main>
+</Base>
+
+<style>
+    .summary {
+        margin: 0;
+    }
+
+    .notes {
+        margin-top: var(--section-y);
+    }
+
+    .row-source {
+        color: var(--subtle);
+    }
+</style>
