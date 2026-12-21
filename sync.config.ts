@@ -1,7 +1,7 @@
 // 공개 설정 — 어떤 노션 카드를 어느 주소로 동기화할지 정한다 (docs/design.md 6장)
 // 노션 페이지 ID · 치환표 · 금지어는 공개 리포에 두지 않는다 → ../portfolio-private/sync.local.json (6.6)
 
-export type Project = 'b2b' | 'stt' | 'llm' | 'files' | 'coupon';
+export type Project = 'b2b' | 'stt' | 'llm' | 'files' | 'coupon' | 'security';
 export type Evidence = 'measured' | 'tested' | 'static' | 'estimated';
 
 export interface FeatureEntry {
@@ -47,4 +47,6 @@ export const features: FeatureEntry[] = [
     { project: 'coupon', slug: 'partial-refund', order: 2, evidence: ['tested'], publish: true },
     { project: 'coupon', slug: 'ledger-concurrency', order: 3, evidence: ['tested'], publish: true },
     { project: 'coupon', slug: 'replay-and-trial', order: 4, evidence: ['tested'], publish: true },
+    // 서버 보안 정황 점검 도구
+    { project: 'security', slug: 'realtime-collection', order: 1, evidence: ['tested', 'measured'], publish: true },
 ];

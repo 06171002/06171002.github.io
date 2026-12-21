@@ -41,6 +41,14 @@ export const projects = {
         role: '백엔드 설계',
         stack: ['Java', 'Spring Boot', 'MySQL', 'Testcontainers', 'Vue'],
     },
+    security: {
+        name: '서버 보안 정황 점검 도구',
+        short: '보안 점검',
+        summary:
+            '서버의 로그와 상태를 읽기만 해서 공격 정황을 찾아 알려 주는 방어용 점검 도구. 감시하는 서버에 상주 프로그램을 두지 않고, 보안 기록을 생기자마자 서버 밖에 두는 실시간 수집과 가짜 · 사라진 기록 판정을 만들었다.',
+        role: '설계 · 구현',
+        stack: ['Python', 'OpenSSH', 'systemd-journald', 'Linux'],
+    },
 } as const;
 
 export type ProjectKey = keyof typeof projects;

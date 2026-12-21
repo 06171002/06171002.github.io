@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph s1["① 상주 에이전트"]
+        direction LR
+        a1["서버에 늘 떠 있는 프로그램"] -->|"보냄"| n1["분석 노드"]
+    end
+    subgraph s2["② 서버가 밀어 보내기"]
+        direction LR
+        a2["서버의 로그 전달 기능<br/>(rsyslog)"] -->|"보냄"| n2["분석 노드<br/>받는 포트를 엶"]
+    end
+    subgraph s3["③ 붙어 있으면서 받기 — 고름"]
+        direction LR
+        n3["분석 노드"] -->|"SSH 로 붙어 있는 동안"| a3["서버의 수집기<br/>새 기록을 바로 넘김"]
+    end
+    s1 ~~~ s2
+    s2 ~~~ s3

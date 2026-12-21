@@ -51,6 +51,7 @@
     --project-llm: light-dark(#0b6b77, #6cc8d4);
     --project-files: light-dark(#9a4d0c, #f0a35e);
     --project-coupon: light-dark(#b0246e, #f28dbd);
+    --project-security: light-dark(#2a5db0, #8ab4f8);
 
     /* 글꼴 · 크기 */
     --font-sans:
