@@ -20,7 +20,7 @@ export type OgInput =
           tone: Tone;
       };
 
-export type Tone = 'b2b' | 'stt' | 'llm' | 'files' | 'coupon' | 'security' | 'accent';
+export type Tone = 'b2b' | 'stt' | 'llm' | 'files' | 'coupon' | 'security' | 'housing' | 'accent';
 
 // 라이트 테마 토큰과 같은 값 (src/styles/tokens.css)
 const COLOR = {
@@ -35,6 +35,7 @@ const COLOR = {
     files: '#9a4d0c',
     coupon: '#b0246e',
     security: '#2a5db0',
+    housing: '#b3261e',
 };
 
 const SITE = '06171002.github.io';

@@ -49,6 +49,14 @@ export const projects = {
         role: '설계 · 구현',
         stack: ['Python', 'OpenSSH', 'systemd-journald', 'Linux'],
     },
+    housing: {
+        name: '공공임대 공고 모음 사이트',
+        short: '공고 모음',
+        summary:
+            '여러 공공기관에 흩어진 공공임대 · 분양 공고를 한 화면에 모아 목록 · 캘린더 · 지도로 보여 주는 사이트를 기획 · 개발 · 운영한다. 수집 예절을 지키는 수집기, 공고문 · 엑셀에서 일정 · 면적 · 금액을 읽는 처리, 로그인 · 스크랩 · 웹 푸시 알림 서버를 만들었다.',
+        role: '기획 · 개발 · 운영',
+        stack: ['Python', 'JavaScript', 'AWS Lambda', 'DynamoDB', 'Web Push'],
+    },
 } as const;
 
 export type ProjectKey = keyof typeof projects;

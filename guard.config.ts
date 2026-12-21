@@ -65,6 +65,8 @@ const GENERIC_SNAKE_CALLS = [
     'create_async_engine',
 ];
 const GENERIC_UPPER = ['AUTO_INCREMENT', 'LAST_INSERT_ID', 'ROW_COUNT', 'PESSIMISTIC_WRITE', 'REC_NOT_GAP'];
+// 웹 표준 파일 이름 — 어느 사이트에나 같은 이름으로 있어 프로젝트 내부 정보가 아니다
+const GENERIC_FILES = ['robots.txt'];
 
 export const publicPatterns: GuardPattern[] = [
     { name: '내부 테이블 접두사', regex: /\b[Tt]_[A-Za-z][A-Za-z0-9_]*/g },
@@ -78,7 +80,11 @@ export const publicPatterns: GuardPattern[] = [
         name: 'API 경로',
         regex: /\b(?:GET|POST|PUT|PATCH|DELETE)\s+\/[\w/{}:.-]+|(?<![\w.:/])\/(?:api|ws|public)(?:\/[\w{}:.-]+)+/g,
     },
-    { name: '파일 이름', regex: /\b[\w-]+(?:\.[\w-]+)*\.(?:py|java|kt|sql|xml|ya?ml|json|txt|properties)\b/g },
+    {
+        name: '파일 이름',
+        regex: /\b[\w-]+(?:\.[\w-]+)*\.(?:py|java|kt|sql|xml|ya?ml|json|txt|properties)\b/g,
+        allow: GENERIC_FILES,
+    },
     {
         name: '대문자 식별자(테이블 · 컬럼 · 코드값 · 설정)',
         regex: /\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g,
