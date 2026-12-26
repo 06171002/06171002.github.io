@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/profile';
-import { projectKeys, projects } from '../data/projects';
+import { projectGroups, projects } from '../data/projects';
 import { skills } from '../data/skills';
 import { skillIcons } from '../data/skill-icons';
 
@@ -58,23 +58,31 @@ const person = {
             <h2 id="projects-title" class="section-label">
                 Projects
             </h2>
-            <ol class="row-list">
-                {projectKeys.map((key) => {
-                    const project = projects[key];
-                    const Row = hasPage(key) ? 'a' : 'div';
-                    return (
-                        <li>
-                            <Row href={hasPage(key) ? `/${key}/` : undefined} class={hasPage(key) ? undefined : 'row'}>
-                                <span class="row-info">
-                                    <span class="row-title">{project.name}</span>
-                                    <span class="row-sub">{project.stack.join(' · ')}</span>
-                                </span>
-                                <span class="row-side">{project.role}</span>
-                            </Row>
-                        </li>
-                    );
-                })}
-            </ol>
+            {projectGroups.map((group) => (
+                <div class="project-group">
+                    <h3 class="group-name">{group.label}</h3>
+                    <ol class="row-list">
+                        {group.keys.map((key) => {
+                            const project = projects[key];
+                            const Row = hasPage(key) ? 'a' : 'div';
+                            return (
+                                <li>
+                                    <Row
+                                        href={hasPage(key) ? `/${key}/` : undefined}
+                                        class={hasPage(key) ? undefined : 'row'}
+                                    >
+                                        <span class="row-info">
+                                            <span class="row-title">{project.name}</span>
+                                            <span class="row-sub">{project.stack.join(' · ')}</span>
+                                        </span>
+                                        <span class="row-side">{project.role}</span>
+                                    </Row>
+                                </li>
+                            );
+                        })}
+                    </ol>
+                </div>
+            ))}
         </section>
 
         <section class="home-block" aria-labelledby="skills-title">
@@ -84,7 +92,7 @@ const person = {
             <ul class="skill-rows">
                 {skills.map((skill) => (
                     <li>
-                        <h3 class="skill-group">{skill.group}</h3>
+                        <h3 class="group-name">{skill.group}</h3>
                         <ul class="chip-list">
                             {skill.items.map((item) => {
                                 const icon = skillIcons[item];
@@ -182,10 +190,19 @@ const person = {
         }
     }
 
-    .skill-group {
+    /* ---------- 묶음 이름: 프로젝트(회사 · 개인) · 스킬 ---------- */
+    .group-name {
         margin: 0;
         font-size: var(--text-sm);
         font-weight: 500;
         line-height: 1.7;
+    }
+
+    .project-group .group-name {
+        margin-bottom: 0.625rem;
+    }
+
+    .project-group + .project-group {
+        margin-top: 2rem;
     }
 </style>

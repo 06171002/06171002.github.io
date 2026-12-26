@@ -3,7 +3,7 @@ import type { InferGetStaticPropsType } from 'astro';
 import { getCollection } from 'astro:content';
 import FeatureCard from '../../components/FeatureCard.astro';
 import Base from '../../layouts/Base.astro';
-import { projectKeys, projects } from '../../data/projects';
+import { projectKeys, projectKinds, projects } from '../../data/projects';
 
 // 카드가 하나도 없는 프로젝트는 페이지를 만들지 않는다 (CI 에는 초안이 없으므로 공개 카드가 생길 때 나타난다)
 export async function getStaticPaths() {
@@ -21,7 +21,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { key, items } = Astro.props as Props;
 const project = projects[key];
-const meta = [project.role, project.stack.join(', ')].join(' · ');
+const meta = [projectKinds[project.kind], project.role, project.stack.join(', ')].join(' · ');
 ---
 
 <Base title={`${project.name} · 이상진`} description={project.summary} image={`/og/${key}.png`}>
