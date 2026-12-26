@@ -13,6 +13,12 @@
 - 커밋 · push 는 사용자가 요청할 때만 한다
 - 금지어 목록(`sync.local.json`)을 바꾸면 CI 시크릿 `PORTFOLIO_DENYLIST` 도 다시 등록한다 (`pnpm guard --secret-file` → `gh secret set -f`). 시크릿을 지우거나 이름을 바꾸면 모든 배포가 멈춘다
 
+## 이어받기
+
+- 다른 PC 에서 처음 열었거나 앞 작업을 모르면 [docs/continue.md](docs/continue.md) 를 먼저 읽는다. 공개하지 않는 작업과 남은 일은 `../portfolio-private/README.md` 에 있다
+- PC 두 대에서 작업한다. 시작할 때 `git pull --ff-only`, push 전에 `git ls-remote origin refs/heads/main` 으로 원격이 앞서 있지 않은지 본다
+- 정한 것과 한 일은 design.md 13장에 날짜와 함께 적는다. 대화와 Claude 메모는 PC 마다 따로라 넘어가지 않는다
+
 ## 명령어
 
 - `pnpm dev` — 개발 서버 (4321)
