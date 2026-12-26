@@ -7,6 +7,7 @@
 - 예외: **학습 노트**(`/study/`)는 기술 블로그 글을 읽고 정리한 노트의 공개본으로, `src/content/study/{slug}.md` 에 직접 쓴다. 원문 링크 필수 · 내 프로젝트 이야기는 쓰지 않는다 (설계 6.8)
 - 스택: Astro 7 · TypeScript · GitHub Pages
 - 설계: [docs/design.md](docs/design.md)
+- 글쓰기 규칙(카드 모양 · 그림 · 문장 · 숫자): [docs/writing.md](docs/writing.md)
 - 다른 PC 에서 이어서 작업하기(준비 · 작업 순서 · 지금까지 한 일): [docs/continue.md](docs/continue.md)
 
 ## 명령어

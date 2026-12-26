@@ -13,6 +13,12 @@
 - 커밋 · push 는 사용자가 요청할 때만 한다
 - 금지어 목록(`sync.local.json`)을 바꾸면 CI 시크릿 `PORTFOLIO_DENYLIST` 도 다시 등록한다 (`pnpm guard --secret-file` → `gh secret set -f`). 시크릿을 지우거나 이름을 바꾸면 모든 배포가 멈춘다
 
+## 글을 쓸 때
+
+- 카드나 프로젝트 한 줄 요약을 쓰거나 고치기 전에 [docs/writing.md](docs/writing.md) 를 읽고 따른다 — 카드 모양 · 그림 · 문장 · 숫자의 조건 · 올리기 전 점검
+- 글에 대해 새로 정한 것은 대화로 끝내지 말고 같은 작업에서 docs/writing.md 에 적는다
+- 이력서 같은 다른 글의 규칙은 `../portfolio-private/README.md` 7장에 있다
+
 ## 이어받기
 
 - 다른 PC 에서 처음 열었거나 앞 작업을 모르면 [docs/continue.md](docs/continue.md) 를 먼저 읽는다. 공개하지 않는 작업과 남은 일은 `../portfolio-private/README.md` 에 있다

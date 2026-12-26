@@ -7,6 +7,7 @@
 | 처음 한 번 하는 준비 | 아래 1장 |
 | 작업을 시작하고 끝낼 때 | 아래 2장 |
 | 무엇을 고치려면 어느 파일을 여나 | 아래 3장 |
+| 카드 글을 어떻게 쓰나 | [writing.md](writing.md) |
 | 안 될 때 | 아래 4장 |
 | 지금까지 한 일 | 아래 5장. 자세한 기록은 [design.md](design.md) 13장 |
 | 꼭 지킬 규칙 | [CLAUDE.md](../CLAUDE.md) |
@@ -115,8 +116,8 @@ gh run list --limit 3
 
 | 고칠 것 | 여는 곳 | 그다음 |
 | --- | --- | --- |
-| 카드 글 · 그림 | 노션 '공개용 카드' 의 사본 | `pnpm.cmd sync 카드이름` → `git diff` 로 바뀐 글 확인 |
-| 프로젝트 이름 · 한 줄 요약 · 회사/개인 구분 | `src/data/projects.ts` | |
+| 카드 글 · 그림 | 노션 '공개용 카드' 의 사본. 쓰는 법은 [writing.md](writing.md) | `pnpm.cmd sync 카드이름` → `git diff` 로 바뀐 글 확인 |
+| 프로젝트 이름 · 한 줄 요약 · 회사/개인 구분 | `src/data/projects.ts` | 요약 쓰는 법은 [writing.md](writing.md) 6장 |
 | 이름 · 소개 문장 | `src/data/profile.ts` | 노션 메인 페이지도 같이 고친다 |
 | 스킬 | `src/data/skills.ts` | 아이콘은 `src/data/skill-icons.ts` |
 | 학습 노트 | `src/content/study/이름.md` | 원문 링크 필수. 내 회사 · 프로젝트 이야기는 쓰지 않는다 ([design.md](design.md) 6.8) |
@@ -127,7 +128,7 @@ gh run list --limit 3
 
 ### 카드를 새로 넣을 때
 
-1. 노션 '공개용 카드' 에 사본을 만들고 속성을 채운다 ([design.md](design.md) 7장). 프로젝트 내부 정보는 쓰지 않는다 (6.5)
+1. [writing.md](writing.md) 대로 쓴다. 노션 '공개용 카드' 에 사본을 만들고 속성을 채운다 ([design.md](design.md) 7장). 프로젝트 내부 정보는 쓰지 않는다 (6.5)
 2. 비공개 폴더의 `sync.local.json` → `notion.features` 에 `"카드이름": "노션 페이지 ID"` 를 더한다
 3. `sync.config.ts` 의 목록에 한 줄을 더한다. 처음에는 `publish: false`
 4. `pnpm.cmd sync 카드이름` → `pnpm.cmd dev` 로 초안을 읽어 본다. 초안은 커밋되지 않는 폴더에 생긴다
@@ -194,5 +195,6 @@ gh secret set -f ..\portfolio-private\ci-secret.env
 | 12-15 | 학습 노트 탭 | `cc57bb7` |
 | 12-22 | 서버 보안 점검 도구 · 공공임대 공고 모음 사이트 카드 | `9691c87` · `d38528c` |
 | 12-26 | 프로젝트를 회사 · 개인으로 나눔, 이 문서 | `099a434` |
+| 12-27 | 카드 쓰는 법을 [writing.md](writing.md) 로 정리 | |
 
 남은 결정은 [design.md](design.md) 14 · 15장에, 공개하지 않는 할 일은 비공개 폴더의 `README.md` 에 있다.
